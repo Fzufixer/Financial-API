@@ -129,6 +129,7 @@ hithink-finance market auction-snapshot --thscodes 600519.SH --stage final --for
 hithink-finance financials income --thscode 600519.SH --limit 4 --format json
 hithink-finance index constituents --thscode 000300.SH --format json
 hithink-finance fund nav-snapshot --thscodes 510300.SH,158001.SZ --format json
+hithink-finance fund nav-volatility --thscodes 510300.SH,158001.SZ --format json
 hithink-finance fund nav --thscode 025480.OF --range year --format json
 hithink-finance fund manager-detail --manager-id <id> --format json
 hithink-finance fund backtest-indicators --format json

@@ -977,6 +977,11 @@ def fund_performance_nav_snapshot(thscodes: str | Iterable[str]) -> dict[str, An
     return _get("/api/fund/performance/nav-snapshot", {"thscodes": _batch_codes(thscodes, 20)})
 
 
+def fund_performance_nav_volatility(thscodes: str | Iterable[str]) -> dict[str, Any]:
+    """Latest raw RSI NAV volatility (0-1 ratio) for up to 20 fund codes."""
+    return _get("/api/fund/performance/nav-volatility", {"thscodes": _batch_codes(thscodes, 20)})
+
+
 def _performance_selector(thscode: str | None, thscodes: str | Iterable[str] | None) -> dict[str, str]:
     if (thscode is None) == (thscodes is None):
         raise ValueError("provide exactly one of thscode and thscodes")
@@ -2151,6 +2156,7 @@ __all__ = [
     "fund_performance_nav",
     "fund_performance_returns",
     "fund_performance_nav_snapshot",
+    "fund_performance_nav_volatility",
     "fund_holders_detail",
     "fund_market_snapshot",
     "fund_market_historical",

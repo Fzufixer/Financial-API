@@ -13,7 +13,7 @@
 | `hithink-finance-a-share` | `https://fuyao.aicubes.cn/mcp/a-share` | A 股行情、公司行为、财务、估值、集合竞价、日历和特色数据 |
 | `hithink-finance-a-share-index` | `https://fuyao.aicubes.cn/mcp/a-share-index` | 指数/板块目录、成分和行情 |
 | `hithink-finance-meta` | `https://fuyao.aicubes.cn/mcp/meta` | 标的搜索、名称消歧和代码表 |
-| `hithink-finance-fund` | `https://fuyao.aicubes.cn/mcp/fund` | 基金资料、经理、披露、财务、回测、指标、QDII 额度、最新净值快照、区间收益、回撤、基金资讯和场内行情 |
+| `hithink-finance-fund` | `https://fuyao.aicubes.cn/mcp/fund` | 基金资料、经理、披露、财务、回测、指标、QDII 额度、最新净值快照、净值波动、区间收益、回撤、基金资讯和场内行情 |
 | `hithink-finance-futures` | `https://fuyao.aicubes.cn/mcp/futures` | 期货品种、合约、持仓、仓单、基差、日程和行情 |
 | `hithink-finance-options` | `https://fuyao.aicubes.cn/mcp/options` | 期权品种、合约和行情 |
 

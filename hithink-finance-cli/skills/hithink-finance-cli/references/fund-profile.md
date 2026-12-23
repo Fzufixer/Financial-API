@@ -36,7 +36,9 @@ hithink-finance fund profile --thscode <code> --format json
       "unit_nav": 1.2345,
       "manager_info": [],
       "trade_rule": [],
-      "rate_info": []
+      "rate_info": [],
+      "main_index_thscode": "000300.SH",
+      "main_index_name": "沪深300"
     }
   ]
 }
@@ -46,17 +48,19 @@ hithink-finance fund profile --thscode <code> --format json
 
 `data.item[]` 字段：
 
-| 字段           | 类型           | 说明                                                            |
-| -------------- | -------------- | --------------------------------------------------------------- |
-| `thscode`      | string         | 带市场后缀的同花顺代码。                                        |
-| `ticker`       | string         | 纯基金代码，仅用于展示。                                        |
-| `fund_name`    | string \| null | 基金名称。                                                      |
-| `estab_date`   | long \| null   | 成立日期，毫秒时间戳。                                          |
-| `company_id`   | string \| null | 基金公司 ID，可用于查询基金公司详情。                           |
-| `mgmt_name`    | string \| null | 基金管理人名称。                                                |
-| `manager_name` | string \| null | 基金经理姓名。                                                  |
-| `fund_scale`   | number \| null | 基金规模。                                                      |
-| `unit_nav`     | number \| null | 单位净值。                                                      |
-| `manager_info` | array          | 基金经理引用，包含经理 ID、姓名、任职收益、任职天数与起止时间。 |
-| `trade_rule`   | array          | 交易规则，包含标题、展示时间与毫秒时间戳。                      |
-| `rate_info`    | array          | 费率信息，包含费率类型、收费模式、条件、标准费率与优惠费率。    |
+| 字段                 | 类型           | 说明                                                                                       |
+| -------------------- | -------------- | ------------------------------------------------------------------------------------------ |
+| `thscode`            | string         | 带市场后缀的同花顺代码。                                                                   |
+| `ticker`             | string         | 纯基金代码，仅用于展示。                                                                   |
+| `fund_name`          | string \| null | 基金名称。                                                                                 |
+| `estab_date`         | long \| null   | 成立日期，毫秒时间戳。                                                                     |
+| `company_id`         | string \| null | 基金公司 ID，可用于查询基金公司详情。                                                      |
+| `mgmt_name`          | string \| null | 基金管理人名称。                                                                           |
+| `manager_name`       | string \| null | 基金经理姓名。                                                                             |
+| `fund_scale`         | number \| null | 基金规模。                                                                                 |
+| `unit_nav`           | number \| null | 单位净值。                                                                                 |
+| `manager_info`       | array          | 基金经理引用，包含经理 ID、姓名、任职收益、任职天数与起止时间。                            |
+| `trade_rule`         | array          | 交易规则，包含标题、展示时间与毫秒时间戳。                                                 |
+| `rate_info`          | array          | 费率信息，包含费率类型、收费模式、条件、标准费率与优惠费率。                               |
+| `main_index_thscode` | string \| null | 占比最大的跟踪指数同花顺标准代码，保留上游原值；跟踪指数请使用本字段与 `main_index_name`。 |
+| `main_index_name`    | string \| null | 占比最大的跟踪指数行情名称，保留上游原值。                                                 |

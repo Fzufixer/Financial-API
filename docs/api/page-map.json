@@ -617,6 +617,15 @@
       "page": "fund-performance",
       "page_title": "基金净值与业绩",
       "domain": "fund",
+      "title": "基金净值波动",
+      "id": "GET /api/fund/performance/nav-volatility",
+      "output": "docs/api/fund/fund-performance.md",
+      "section_anchor": "performance-nav-volatility"
+    },
+    {
+      "page": "fund-performance",
+      "page_title": "基金净值与业绩",
+      "domain": "fund",
       "title": "基金区间收益",
       "id": "GET /api/fund/performance/returns",
       "output": "docs/api/fund/fund-performance.md",

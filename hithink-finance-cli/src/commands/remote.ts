@@ -340,6 +340,7 @@ async function readCapabilityInput(
     capability.id.endsWith('-batch') ||
     [
       'fund.nav-snapshot',
+      'fund.nav-volatility',
       'fund.returns',
       'fund.drawdowns',
       'valuation.snapshot',

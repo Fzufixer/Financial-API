@@ -443,6 +443,15 @@
       "source": "remote"
     },
     {
+      "id": "fund.nav-volatility",
+      "command": ["fund", "nav-volatility"],
+      "endpoint": "/api/fund/performance/nav-volatility",
+      "method": "GET",
+      "paging": "none",
+      "window": "none",
+      "source": "remote"
+    },
+    {
       "id": "fund.news",
       "command": ["fund", "news"],
       "endpoint": "/api/fund/news/article-list",

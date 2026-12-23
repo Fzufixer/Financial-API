@@ -96,6 +96,7 @@ def test_fund_functions_do_not_expose_fund_type_input() -> None:
         ("fund_portfolio_industry_allocation", ("025480.OF",), {}, "/api/fund/portfolio/industry-allocation", {"thscode": "025480.OF"}),
         ("fund_performance_indicators_historical", ("025480.OF", 1, 2), {}, "/api/fund/performance/indicators-historical", {"thscode": "025480.OF", "start": 1, "end": 2}),
         ("fund_performance_nav_snapshot", (["510300.sh", "158001.SZ"],), {}, "/api/fund/performance/nav-snapshot", {"thscodes": "510300.SH,158001.SZ"}),
+        ("fund_performance_nav_volatility", (["510300.sh", "158001.SZ"],), {}, "/api/fund/performance/nav-volatility", {"thscodes": "510300.SH,158001.SZ"}),
         ("fund_performance_returns", (), {"thscodes": "510300.SH,158001.SZ"}, "/api/fund/performance/returns", {"thscodes": "510300.SH,158001.SZ"}),
         ("fund_performance_drawdowns", (), {"thscodes": "510300.SH"}, "/api/fund/performance/drawdowns", {"thscodes": "510300.SH"}),
         ("fund_performance_drawdowns", ("025480.OF",), {}, "/api/fund/performance/drawdowns", {"thscode": "025480.OF"}),
@@ -185,6 +186,8 @@ def test_fund_functions_map_the_published_contract(
         (lambda: fuyao_client.fund_performance_drawdowns("510300.SH", thscodes="158001.SZ"), "thscode"),
         (lambda: fuyao_client.fund_performance_nav_snapshot(["510300.SH"] * 21), "20"),
         (lambda: fuyao_client.fund_performance_nav_snapshot("510300.SH,"), "thscodes"),
+        (lambda: fuyao_client.fund_performance_nav_volatility(["510300.SH"] * 21), "20"),
+        (lambda: fuyao_client.fund_performance_nav_volatility("510300.SH,"), "thscodes"),
         (lambda: fuyao_client.fund_backtest_result("000001", "{}", "[]", "WEEKLY", 3, 1000), "thscode"),
         (lambda: fuyao_client.fund_backtest_result("000001.OF", "{} trailing", "[]", "WEEKLY", 3, 1000), "buy_conditions"),
         (lambda: fuyao_client.fund_indicators_line('[{"thscodes":["000001"]}]', '{"time_type":"DAY_1"}'), "indexes"),
@@ -341,6 +344,22 @@ def test_fund_holders_cli_maps_merge_scope(monkeypatch):
     args.func(args)
 
     assert calls == [("025480.OF", {"merge_scope": "separate"})]
+
+
+def test_fund_nav_volatility_cli_maps_thscodes(monkeypatch):
+    calls = []
+    monkeypatch.setattr(
+        fuyao_cli,
+        "fund_performance_nav_volatility",
+        lambda thscodes: calls.append(thscodes) or {},
+    )
+    parser = fuyao_cli.build_parser()
+    args = parser.parse_args(
+        ["fund-nav-volatility", "--thscodes", "510300.SH,158001.SZ"]
+    )
+    args.func(args)
+
+    assert calls == ["510300.SH,158001.SZ"]
 
 
 def test_fund_function_docs_explain_narrow_payloads_and_cursor_end() -> None:

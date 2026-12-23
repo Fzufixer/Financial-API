@@ -250,6 +250,7 @@ const domainConfigs = {
       ['基金持仓', '`fund holdings`'],
       ['基金净值', '`fund nav`'],
       ['最新单位净值与复权净值（最多 20 只）', '`fund nav-snapshot --thscodes <codes>`'],
+      ['最新净值波动 RSI（最多 20 只）', '`fund nav-volatility --thscodes <codes>`'],
       ['基金区间收益与回撤（单只或批量）', '`fund returns`、`fund drawdowns`'],
       ['基金持有人结构', '`fund holders`'],
       [
@@ -458,6 +459,7 @@ const localCommandDetails = {
     ],
   },
   'fund.nav-snapshot': { exampleArgs: '--thscodes 510300.SH,158001.SZ' },
+  'fund.nav-volatility': { exampleArgs: '--thscodes 510300.SH,158001.SZ' },
   'fund.quota-list': {
     exampleArgs: `--tab '["nazhi100"]' --buy true --output fund-quota.json`,
     preconditions: ['tab 为类别字符串数组；示例类别来自现有契约，其他类别须有已知取值依据。'],
@@ -997,6 +999,7 @@ function commandDetails(capability, options) {
         'fund.returns',
         'fund.drawdowns',
         'fund.nav-snapshot',
+        'fund.nav-volatility',
         'fund.snapshot',
         'special.anomaly-stock',
         'valuation.snapshot',

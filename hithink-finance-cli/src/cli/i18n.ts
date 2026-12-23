@@ -143,6 +143,7 @@ const zhTextByEnglish: Record<string, string> = {
   'Query fund profile detail': '查询基金档案详情',
   'Query fund portfolio holdings': '查询基金持仓',
   'Query fund net asset value series': '查询基金净值序列',
+  'Query latest fund NAV volatility RSI': '查询基金净值波动 RSI',
   'Query fund interval returns': '查询基金区间收益',
   'Query fund holder structure by disclosure scope': '按披露范围查询基金持有人结构',
   'Query exchange-traded fund market snapshot': '查询场内基金行情快照',

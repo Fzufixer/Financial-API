@@ -6,6 +6,7 @@
 - [基金历史业绩指标 · `get_fund_performance_indicators_historical`](#get_fund_performance_indicators_historical)
 - [基金净值 · `get_fund_performance_nav`](#get_fund_performance_nav)
 - [基金最新净值快照 · `get_fund_performance_nav_snapshot`](#get_fund_performance_nav_snapshot)
+- [基金净值波动 · `get_fund_performance_nav_volatility`](#get_fund_performance_nav_volatility)
 - [基金区间收益 · `get_fund_performance_returns`](#get_fund_performance_returns)
 
 <a id="get_fund_performance_drawdowns"></a>
@@ -182,7 +183,7 @@
 <a id="get_fund_performance_nav_snapshot--工具描述"></a>
 ### 工具描述
 
-> 批量查询最新单位净值和复权净值。净值按四位小数返回。
+> 批量查询最新单位净值、复权净值、净值日期和日涨幅。净值按四位小数返回，日期按上海时区零点转毫秒；缺失日期时省略对应的日期字段。
 
 <a id="get_fund_performance_nav_snapshot--参数"></a>
 ### 参数
@@ -203,7 +204,7 @@
 <a id="get_fund_performance_nav_snapshot--返回"></a>
 ### 返回
 
-通过 `data.item[]` 返回 `thscode`、`unit_nav` 与 `adj_nav`。快照省略净值日期和时间戳。字段见 [基金最新净值快照](#get_fund_performance_nav_snapshot--返回字段)。
+通过 `data.item[]` 返回 `thscode`、`unit_nav`、`adj_nav`、`nav_date`、`chg_pct` 与 `chg_pct_date`，响应不带顶层 `timestamp`。字段见 [基金最新净值快照](#get_fund_performance_nav_snapshot--返回字段)。
 
 <a id="get_fund_performance_nav_snapshot--返回字段"></a>
 ### 返回字段
@@ -211,13 +212,61 @@
 <a id="get_fund_performance_nav_snapshot--基金最新净值快照--返回字段"></a>
 #### 基金最新净值快照 · 返回字段
 
-`data` 只有 `item`，快照省略净值日期和时间戳。两项净值均以四位小数返回，缺值省略。
+`data` 只有 `item`，快照不返回顶层 `timestamp`。两项净值均以四位小数返回；日期或涨幅缺失时省略对应字段，不影响有效净值返回。
 
 | 字段 | 类型 | 说明 |
 |---|---|---|
 | `thscode` | string | 带市场后缀的完整基金代码。 |
-| `unit_nav` | number | 单位净值。 |
-| `adj_nav` | number | 复权净值。 |
+| `unit_nav` | number | 单位净值，四位小数；缺值省略。 |
+| `adj_nav` | number | 复权净值，四位小数；缺值省略。 |
+| `nav_date` | long | 净值所属日期，毫秒级 Unix 时间戳（上海时区零点）；缺失时省略。 |
+| `chg_pct` | number | 日涨幅百分数原值，例如 `0.69` 表示 `0.69%`；缺失时省略。 |
+| `chg_pct_date` | long | 日涨幅所属日期，毫秒级 Unix 时间戳（上海时区零点）；缺失时省略。 |
+
+<a id="get_fund_performance_nav_volatility"></a>
+## 基金净值波动
+
+
+工具名：`get_fund_performance_nav_volatility`
+
+<a id="get_fund_performance_nav_volatility--工具描述"></a>
+### 工具描述
+
+> 批量查询基金净值波动 RSI。返回上游原值（0 至 1 比例、四位小数，如 0.6589），与历史指标 rsi_pct 的百分数口径相差 100 倍，不做本地换算；响应不带顶层 timestamp。
+
+<a id="get_fund_performance_nav_volatility--参数"></a>
+### 参数
+
+| 参数 | 类型 | 必填 | 默认 | 说明 |
+|---|---|---|---|---|
+| `thscodes` | string | 是 | — | 1 至 20 个完整基金代码，用英文逗号分隔。 |
+
+<a id="get_fund_performance_nav_volatility--调用示例"></a>
+### 调用示例
+
+```text
+工具：get_fund_performance_nav_volatility
+参数：
+  - thscodes: "510300.SH,158001.SZ"
+```
+
+<a id="get_fund_performance_nav_volatility--返回"></a>
+### 返回
+
+通过 `data.item[]` 返回 `thscode` 与 `rsi`，响应不带顶层 `timestamp`。字段见 [基金净值波动](#get_fund_performance_nav_volatility--返回字段)。
+
+<a id="get_fund_performance_nav_volatility--返回字段"></a>
+### 返回字段
+
+<a id="get_fund_performance_nav_volatility--基金净值波动--返回字段"></a>
+#### 基金净值波动 · 返回字段
+
+`data` 只有 `item`，无顶层 `timestamp`。`data.item[]` 字段：
+
+| 字段 | 类型 | 说明 |
+|---|---|---|
+| `thscode` | string | 带市场后缀的完整基金代码。 |
+| `rsi` | number | 净值波动 RSI 上游原值，0 至 1 比例、四位小数；与历史 `rsi_pct` 百分数口径不同，无有效值时不输出该基金。 |
 
 <a id="get_fund_performance_returns"></a>
 ## 基金区间收益

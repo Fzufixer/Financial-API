@@ -10,7 +10,7 @@
 
 ## 工具描述
 
-> 批量查询最新单位净值和复权净值。净值按四位小数返回。
+> 批量查询最新单位净值、复权净值、净值日期和日涨幅。净值按四位小数返回，日期按上海时区零点转毫秒；缺失日期时省略对应的日期字段。
 
 ## 参数
 
@@ -28,4 +28,4 @@
 
 ## 返回
 
-通过 `data.item[]` 返回 `thscode`、`unit_nav` 与 `adj_nav`。快照省略净值日期和时间戳。字段见 [基金最新净值快照](../../api/fund/fund-performance.md#performance-nav-snapshot--基金最新净值快照)。
+通过 `data.item[]` 返回 `thscode`、`unit_nav`、`adj_nav`、`nav_date`、`chg_pct` 与 `chg_pct_date`，响应不带顶层 `timestamp`。字段见 [基金最新净值快照](../../api/fund/fund-performance.md#performance-nav-snapshot--基金最新净值快照)。

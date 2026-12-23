@@ -10,6 +10,7 @@
 | 基金持仓                             | `fund holdings`                                                                      |
 | 基金净值                             | `fund nav`                                                                           |
 | 最新单位净值与复权净值（最多 20 只） | `fund nav-snapshot --thscodes <codes>`                                               |
+| 最新净值波动 RSI（最多 20 只）       | `fund nav-volatility --thscodes <codes>`                                             |
 | 基金区间收益与回撤（单只或批量）     | `fund returns`、`fund drawdowns`                                                     |
 | 基金持有人结构                       | `fund holders`                                                                       |
 | 基金在线回测                         | 先用 `fund backtest-indicators` 获取指标规则，再调用 `fund backtest-result`          |
@@ -54,6 +55,7 @@
 - [fund manager-style](fund-manager-style.md)：Query fund manager investment style
 - [fund nav](fund-nav.md)：Query fund net asset value series
 - [fund nav-snapshot](fund-nav-snapshot.md)：Query latest unit and adjusted fund NAV
+- [fund nav-volatility](fund-nav-volatility.md)：Query latest fund NAV volatility RSI
 - [fund news](fund-news.md)：Query cursor-paginated public fund article metadata with has_more and no total
 - [fund offerings](fund-offerings.md)：Query active or upcoming fund offerings
 - [fund profile](fund-profile.md)：Query fund profile detail

@@ -69,6 +69,7 @@ from fuyao_client import (  # noqa: E402
     fund_performance_nav,
     fund_performance_returns,
     fund_performance_nav_snapshot,
+    fund_performance_nav_volatility,
     fund_performance_drawdowns,
     fund_performance_indicators_historical,
     fund_news_article_list,
@@ -719,6 +720,10 @@ def build_parser() -> argparse.ArgumentParser:
     p = sub.add_parser("fund-nav-snapshot", help="latest unit and adjusted NAV for up to 20 funds")
     p.add_argument("--thscodes", required=True)
     p.set_defaults(func=lambda args: fund_performance_nav_snapshot(args.thscodes))
+
+    p = sub.add_parser("fund-nav-volatility", help="latest NAV volatility RSI for up to 20 funds")
+    p.add_argument("--thscodes", required=True)
+    p.set_defaults(func=lambda args: fund_performance_nav_volatility(args.thscodes))
 
     for name, description, query in (
         ("fund-returns", "fund interval returns", fund_performance_returns),

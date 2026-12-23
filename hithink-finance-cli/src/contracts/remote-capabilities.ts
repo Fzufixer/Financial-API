@@ -1229,6 +1229,18 @@ const baseRemoteCapabilities: readonly RemoteCapabilityDescriptor[] = [
     paging: 'none',
     window: 'none',
   },
+  {
+    id: 'fund.nav-volatility',
+    command: ['fund', 'nav-volatility'],
+    description: 'Query latest fund NAV volatility RSI',
+    endpoint: '/api/fund/performance/nav-volatility',
+    method: 'GET',
+    inputSchema: z.object({ thscodes: batchCodes(20) }).strict(),
+    outputSchema: itemOutput,
+    options: [{ ...fundPerformanceCodesOption, required: true }],
+    paging: 'none',
+    window: 'none',
+  },
   fundPerformance('returns', 'Query fund interval returns', '/api/fund/performance/returns'),
   {
     id: 'fund.holders',
